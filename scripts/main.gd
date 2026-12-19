@@ -191,7 +191,7 @@ func _sync_view(dt: float, snap: bool) -> void:
 	player_view.rotation = Vector3(0.0, 0.0, -roll)
 	player_view.visible = sim.state != Sim.State.DEAD
 
-	null_view.update_null(null_sim.z, null_sim.danger_ratio(), dt)
+	null_view.update_null(sim.pos.z + 4.6, null_sim.danger_ratio(), dt)
 	var picked: int = track_view.update_world(null_sim.destruction_z(), sim.pos, dt)
 	if picked > 0:
 		var got_charge: bool = null_sim.add_energy(float(picked) * 35.0)
