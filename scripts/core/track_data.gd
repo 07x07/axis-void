@@ -20,6 +20,8 @@ var solids: Array = []
 var parts: Array = []
 ## Hazards: {surface, kind ("barrier"|"hole"), z_min, z_max, seg}.
 var features: Array = []
+## Stage 2 dynamic hazards: {kind, surface, z_min, z_max, seg, phase, speed, destroyed, crumble_timer}
+var dynamic_hazards: Array = []
 var segment_count: int = 0
 var length: float = 0.0
 
@@ -41,6 +43,23 @@ static func default_spec() -> Array:
         ["barrier", 15, 2],
     ]
 
+
+
+static func stage2_spec() -> Array:
+	return [
+		["barrier", 3, 0],
+		["crumbling", 5, 0],
+		["moving_block", 6, 1],
+		["laser", 8, 2],
+		["hole", 9, 0],
+		["energy_wall", 11, 3],
+		["rotating_bar", 13, 0],
+		["moving_block", 15, 2],
+		["laser", 17, 1],
+		["crumbling", 18, 3],
+		["energy_wall", 20, 0],
+		["rotating_bar", 22, 0],
+	]
 
 static func panel_aabb(surface: int, z_min: float, z_len: float) -> AABB:
     var w: float = HALF_W
@@ -75,17 +94,35 @@ func build(seg_count: int, spec: Array) -> void:
     solids.clear()
     parts.clear()
     features.clear()
+    dynamic_hazards.clear()
     segment_count = seg_count
     length = float(seg_count) * SEG_LEN
 
     var holes: Dictionary = {}
     var barriers: Dictionary = {}
     for entry in spec:
-        var spec_key: String = "%d:%d" % [int(entry[1]), int(entry[2])]
-        if String(entry[0]) == "hole":
+        var kind: String = String(entry[0])
+        var seg_idx: int = int(entry[1])
+        var surf_idx: int = int(entry[2])
+        var spec_key: String = "%d:%d" % [seg_idx, surf_idx]
+        if kind == "hole":
             holes[spec_key] = true
-        elif String(entry[0]) == "barrier":
+        elif kind == "barrier":
             barriers[spec_key] = true
+        elif kind in ["moving_block", "laser", "crumbling", "energy_wall", "rotating_bar"]:
+            var z_top_h: float = -float(seg_idx) * SEG_LEN
+            var z_center: float = z_top_h - SEG_LEN * 0.5
+            dynamic_hazards.append({
+                "kind": kind,
+                "surface": surf_idx,
+                "seg": seg_idx,
+                "z_min": z_center - 1.3,
+                "z_max": z_center + 1.3,
+                "phase": float(seg_idx) * 1.15,
+                "speed": 1.65,
+                "destroyed": false,
+                "crumble_timer": -1.0,
+            })
 
     var open_holes: Dictionary = {}
     for seg in range(seg_count):

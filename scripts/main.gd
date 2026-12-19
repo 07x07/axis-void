@@ -34,11 +34,12 @@ var app_paused: bool = false
 var recorded: bool = false
 var status_flash: String = ""
 var status_flash_timer: float = 0.0
+var _hazard_time: float = 0.0
 
 
 func _ready() -> void:
 	track = TrackData.new()
-	track.build(TrackData.DEFAULT_SEGMENTS, TrackData.default_spec())
+	track.build(24, TrackData.stage2_spec())
 	sim = Sim.new(track.solids, TrackData.start_position(), -track.length)
 	null_sim = TheNullSim.new()
 	null_sim.reset(sim.pos.z)
@@ -109,8 +110,10 @@ func advance(delta: float) -> void:
 	accumulator += minf(delta, 0.1)
 	var guard: int = 0
 	while accumulator >= Sim.FIXED_DT and guard < 16:
+		_hazard_time += Sim.FIXED_DT
 		sim.step(Sim.FIXED_DT)
 		if sim.state == Sim.State.RUNNING:
+			sim.check_dynamic_hazards(track.dynamic_hazards, _hazard_time, Sim.FIXED_DT)
 			var caught: bool = null_sim.step(Sim.FIXED_DT, sim.pos.z, absf(sim.vel.z), Sim.FORWARD_SPEED)
 			if caught:
 				sim.state = Sim.State.DEAD
@@ -169,6 +172,7 @@ func restart() -> void:
 	recorded = false
 	status_flash = ""
 	status_flash_timer = 0.0
+	_hazard_time = 0.0
 	hud.set_energy(null_sim.pulse_energy, null_sim.pulse_charges)
 	_sync_view(0.0, true)
 
