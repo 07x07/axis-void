@@ -11,6 +11,7 @@ var _time: float = 0.0
 
 
 func _ready() -> void:
+	scale = Vector3.ONE * 0.35
 	core_pivot = Node3D.new()
 	add_child(core_pivot)
 
@@ -92,7 +93,7 @@ func _ready() -> void:
 
 func update_null(null_z: float, danger: float, dt: float) -> void:
 	_time += dt
-	position = Vector3(sin(_time * 0.85) * (3.8 - danger * 1.8), 4.8 - danger * 2.4, null_z)
+	position = Vector3(sin(_time * 0.85) * 2.4 + 3.0, 5.8 - danger * 1.4, null_z)
 	core_pivot.rotation.z += dt * (0.65 + danger * 0.85)
 	distortion_ring.rotation.x = sin(_time * 1.5) * 0.5
 	distortion_ring.rotation.y += dt * 1.1
