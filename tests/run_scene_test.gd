@@ -75,7 +75,7 @@ func run() -> void:
         return
     main.set_language("en")
     expect(main.track.parts.size() > 20, "track geometry built (%d parts)" % main.track.parts.size())
-    expect(main.player_view != null and main.player_view.get_child_count() >= 6, "player model built")
+    expect(main.player_view != null and main.player_view.placeholder_rig.get_child_count() >= 6, "player model built")
     expect(main.camera_rig != null and main.camera_rig.current, "chase camera is current")
     expect(main.hud != null and main.hud.info.text.contains("FLOOR"), "HUD shows the current surface")
 
