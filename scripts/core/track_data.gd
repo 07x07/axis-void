@@ -46,20 +46,20 @@ static func default_spec() -> Array:
 
 
 static func stage2_spec() -> Array:
-	return [
-		["barrier", 3, 0],
-		["crumbling", 5, 0],
-		["moving_block", 6, 1],
-		["laser", 8, 2],
-		["hole", 9, 0],
-		["energy_wall", 11, 3],
-		["rotating_bar", 13, 0],
-		["moving_block", 15, 2],
-		["laser", 17, 1],
-		["crumbling", 18, 3],
-		["energy_wall", 20, 0],
-		["rotating_bar", 22, 0],
-	]
+    return [
+        ["barrier", 3, 0],
+        ["crumbling", 5, 0],
+        ["moving_block", 6, 1],
+        ["laser", 8, 2],
+        ["hole", 9, 0],
+        ["energy_wall", 11, 3],
+        ["rotating_bar", 13, 0],
+        ["moving_block", 15, 2],
+        ["laser", 17, 1],
+        ["crumbling", 18, 3],
+        ["energy_wall", 20, 0],
+        ["rotating_bar", 22, 0],
+    ]
 
 static func panel_aabb(surface: int, z_min: float, z_len: float) -> AABB:
     var w: float = HALF_W

@@ -167,57 +167,57 @@ func _move_axis(axis: int, dt: float) -> bool:
 ## Evaluates Stage 2 dynamic obstacles (moving_block, laser, crumbling, energy_wall, rotating_bar).
 ## Kept separate from step() so all Stage 1 deterministic tests remain unchanged.
 func check_dynamic_hazards(hazards: Array, time_sec: float, dt: float) -> void:
-	if state != State.RUNNING:
-		return
-	var p_surf: int = surface_index()
-	for h in hazards:
-		if bool(h.get("destroyed", false)):
-			continue
-		var z_min: float = float(h["z_min"])
-		var z_max: float = float(h["z_max"])
-		var in_z: bool = pos.z + HALF >= z_min and pos.z - HALF <= z_max
-		if not in_z:
-			continue
-		var kind: String = String(h["kind"])
-		var h_surf: int = int(h["surface"])
-		var phase: float = float(h.get("phase", 0.0))
-		var spd: float = float(h.get("speed", 1.65))
-		match kind:
-			"energy_wall":
-				if p_surf == h_surf:
-					_die("crash")
-					return
-			"moving_block":
-				if p_surf == h_surf:
-					var block_offset: float = sin(time_sec * spd + phase) * 2.4
-					var player_lat: float = pos.x if (h_surf == 0 or h_surf == 2) else pos.y
-					if absf(player_lat - block_offset) < 1.35:
-						_die("crash")
-						return
-			"laser":
-				if p_surf == h_surf:
-					var active: bool = sin(time_sec * 2.1 + phase) > 0.15
-					if active:
-						_die("crash")
-						return
-			"crumbling":
-				if p_surf == h_surf:
-					var ct: float = float(h.get("crumble_timer", -1.0))
-					if ct < 0.0:
-						h["crumble_timer"] = 0.65
-					else:
-						ct -= dt
-						h["crumble_timer"] = ct
-						if ct <= 0.0:
-							h["destroyed"] = true
-							_die("void")
-							return
-			"rotating_bar":
-				var ang: float = fposmod(time_sec * 1.15 + phase, PI)
-				# Safe when bar is roughly perpendicular to player's surface
-				var danger_ang: bool = (p_surf == 0 or p_surf == 2) and (ang < 0.35 or ang > PI - 0.35)
-				if (p_surf == 1 or p_surf == 3) and absf(ang - PI * 0.5) < 0.35:
-					danger_ang = true
-				if danger_ang:
-					_die("crash")
-					return
+    if state != State.RUNNING:
+        return
+    var p_surf: int = surface_index()
+    for h in hazards:
+        if bool(h.get("destroyed", false)):
+            continue
+        var z_min: float = float(h["z_min"])
+        var z_max: float = float(h["z_max"])
+        var in_z: bool = pos.z + HALF >= z_min and pos.z - HALF <= z_max
+        if not in_z:
+            continue
+        var kind: String = String(h["kind"])
+        var h_surf: int = int(h["surface"])
+        var phase: float = float(h.get("phase", 0.0))
+        var spd: float = float(h.get("speed", 1.65))
+        match kind:
+            "energy_wall":
+                if p_surf == h_surf:
+                    _die("crash")
+                    return
+            "moving_block":
+                if p_surf == h_surf:
+                    var block_offset: float = sin(time_sec * spd + phase) * 2.4
+                    var player_lat: float = pos.x if (h_surf == 0 or h_surf == 2) else pos.y
+                    if absf(player_lat - block_offset) < 1.35:
+                        _die("crash")
+                        return
+            "laser":
+                if p_surf == h_surf:
+                    var active: bool = sin(time_sec * 2.1 + phase) > 0.15
+                    if active:
+                        _die("crash")
+                        return
+            "crumbling":
+                if p_surf == h_surf:
+                    var ct: float = float(h.get("crumble_timer", -1.0))
+                    if ct < 0.0:
+                        h["crumble_timer"] = 0.65
+                    else:
+                        ct -= dt
+                        h["crumble_timer"] = ct
+                        if ct <= 0.0:
+                            h["destroyed"] = true
+                            _die("void")
+                            return
+            "rotating_bar":
+                var ang: float = fposmod(time_sec * 1.15 + phase, PI)
+                # Safe when bar is roughly perpendicular to player's surface
+                var danger_ang: bool = (p_surf == 0 or p_surf == 2) and (ang < 0.35 or ang > PI - 0.35)
+                if (p_surf == 1 or p_surf == 3) and absf(ang - PI * 0.5) < 0.35:
+                    danger_ang = true
+                if danger_ang:
+                    _die("crash")
+                    return
