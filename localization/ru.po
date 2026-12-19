@@ -1,0 +1,69 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Axis Void\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. Top-left status line. Placeholders: {surface} {distance} {best}
+msgid "HUD_INFO"
+msgstr "{surface}    {distance} м    РЕКОРД {best} м"
+
+msgid "HUD_SURFACE_FLOOR"
+msgstr "ПОЛ"
+
+msgid "HUD_SURFACE_LEFT_WALL"
+msgstr "ЛЕВАЯ СТЕНА"
+
+msgid "HUD_SURFACE_CEILING"
+msgstr "ПОТОЛОК"
+
+msgid "HUD_SURFACE_RIGHT_WALL"
+msgstr "ПРАВАЯ СТЕНА"
+
+#. Bottom-left and bottom-right control hints.
+msgid "HUD_HINT_LEFT"
+msgstr "<  ГРАВИТАЦИЯ ВЛЕВО"
+
+msgid "HUD_HINT_RIGHT"
+msgstr "ГРАВИТАЦИЯ ВПРАВО  >"
+
+#. Stage 2 HUD elements.
+msgid "HUD_PULSE_BTN"
+msgstr "NULL BREAKER"
+
+msgid "HUD_ENERGY"
+msgstr "ЭНЕРГИЯ {pct}%"
+
+msgid "HUD_NULL_DANGER"
+msgstr "THE NULL"
+
+#. Centre-screen messages.
+msgid "MSG_CRASHED"
+msgstr "РАЗБИЛСЯ - КОСНИСЬ, ЧТОБЫ ПОВТОРИТЬ"
+
+msgid "MSG_VOID"
+msgstr "ПОТЕРЯН В ПУСТОТЕ - КОСНИСЬ, ЧТОБЫ ПОВТОРИТЬ"
+
+msgid "MSG_CAUGHT"
+msgstr "ПОГЛОЩЁН THE NULL - КОСНИСЬ, ЧТОБЫ ПОВТОРИТЬ"
+
+msgid "MSG_COMPLETE"
+msgstr "ТРАССА ПРОЙДЕНА - КОСНИСЬ, ЧТОБЫ ПОЙТИ СНОВА"
+
+msgid "MSG_PAUSED"
+msgstr "ПАУЗА - КОСНИСЬ, ЧТОБЫ ПРОДОЛЖИТЬ"
+
+msgid "MSG_PULSE_READY"
+msgstr "NULL BREAKER ГОТОВ"
+
+msgid "MSG_PULSE_FIRED"
+msgstr "THE NULL ОТБРОШЕН"
+
+msgid "MSG_NULL_CLOSE"
+msgstr "THE NULL ПРИБЛИЖАЕТСЯ"
+
+#. Language selector. Placeholder: {name} = native name of the current language.
+msgid "SETTINGS_LANGUAGE_VALUE"
+msgstr "Язык: {name}"

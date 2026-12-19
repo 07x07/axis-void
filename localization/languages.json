@@ -1,0 +1,4 @@
+[
+  {"code": "en", "name": "English", "file": "res://localization/en.po"},
+  {"code": "ru", "name": "Русский", "file": "res://localization/ru.po"}
+]

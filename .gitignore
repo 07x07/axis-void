@@ -1,0 +1,11 @@
+.godot/
+.import/
+build/
+logs/
+*.apk
+*.aab
+*.idsig
+*.keystore
+*.jks
+*.p12
+android/
