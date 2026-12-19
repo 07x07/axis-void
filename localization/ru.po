@@ -31,13 +31,13 @@ msgstr "ГРАВИТАЦИЯ ВПРАВО  >"
 
 #. Stage 2 HUD elements.
 msgid "HUD_PULSE_BTN"
-msgstr "NULL BREAKER"
+msgstr "ИМПУЛЬС ПУСТОТЫ ({count})"
 
 msgid "HUD_ENERGY"
 msgstr "ЭНЕРГИЯ {pct}%"
 
 msgid "HUD_NULL_DANGER"
-msgstr "THE NULL"
+msgstr "БЕЗДНА (THE NULL)"
 
 #. Centre-screen messages.
 msgid "MSG_CRASHED"

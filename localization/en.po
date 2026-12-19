@@ -31,7 +31,7 @@ msgstr "GRAVITY RIGHT  >"
 
 #. Stage 2 HUD elements.
 msgid "HUD_PULSE_BTN"
-msgstr "NULL BREAKER"
+msgstr "NULL BREAKER ({count})"
 
 msgid "HUD_ENERGY"
 msgstr "ENERGY {pct}%"

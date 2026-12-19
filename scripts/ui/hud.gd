@@ -92,7 +92,7 @@ func set_energy(pct: float, charges: int) -> void:
 	pulse_ready = charges > 0
 	if pulse_button:
 		pulse_button.modulate = Color(1.0, 1.0, 1.0, 1.0) if pulse_ready else Color(1.0, 1.0, 1.0, 0.45)
-		pulse_button.text = "%s (%d)" % [tr("HUD_PULSE_BTN"), charge_count]
+		pulse_button.text = tr("HUD_PULSE_BTN").format({"count": charge_count})
 	if energy_label:
 		energy_label.text = tr("HUD_ENERGY").format({"pct": energy_pct})
 
