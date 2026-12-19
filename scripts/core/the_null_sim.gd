@@ -5,7 +5,7 @@ extends RefCounted
 const START_GAP: float = 34.0
 const MIN_GAP: float = 2.4
 const MAX_GAP: float = 52.0
-const BASE_CATCH_SPEED: float = 1.45
+const BASE_CATCH_SPEED: float = 0.85
 const SURGE_BONUS: float = 2.8
 
 var z: float = 34.0
